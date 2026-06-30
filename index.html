@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4efe4" />
+  <title>CARDO — 街角のバーチャルカードショップ</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game" aria-label="バーチャルカードショップ">
+    <canvas id="world" tabindex="0" aria-label="WASDキーで歩ける3Dカードショップ店内"></canvas>
+    <div class="first-person-hands" aria-hidden="true"><i></i><i></i><div class="real-hand-layer real-hand-left"><img src="assets/first-person-hands.png" alt="" /></div><div class="real-hand-layer real-hand-right"><img src="assets/first-person-hands.png" alt="" /></div></div>
+    <div class="look-hint" id="lookHint">左クリックで視点操作 · 右クリックで解除</div>
+
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">C</span><span>CARDO</span><small>街角カード店</small></div>
+      <div class="wallet" aria-label="所持ポイント"><span>POINT</span><strong id="points">3,000</strong><em>pt</em></div>
+    </header>
+
+    <aside class="quest" id="quest" aria-live="polite">
+      <span class="quest-no">はじめてガイド · 1/4</span>
+      <strong>お店に入ってみよう</strong>
+      <p>WASDで歩いて、明るい入口へ。</p>
+    </aside>
+
+    <div class="controls" aria-label="操作方法">
+      <div class="keys"><kbd>W</kbd><span></span><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+      <span>移動</span><i></i><span class="mouse-icon">⌁</span><span>視点</span><i></i><kbd>E</kbd><span>MY CARDS</span>
+    </div>
+
+    <button class="inventory-button" id="inventoryButton" data-testid="inventory-button">
+      <span class="stack-icon"><i></i><i></i><i></i></span>
+      <span>MY CARDS</span><b id="inventoryCount">0</b>
+    </button>
+
+    <div class="prompt hidden" id="prompt" aria-live="polite">
+      <kbd>CLICK</kbd><span id="promptText">商品を見る</span>
+    </div>
+
+    <div class="toast hidden" id="toast" role="status"></div>
+
+    <div class="modal-backdrop hidden" id="productModal">
+      <section class="product-modal" role="dialog" aria-modal="true" aria-labelledby="productName">
+        <button class="close" data-close="product" aria-label="閉じる">×</button>
+        <div class="product-art" id="productArt"></div>
+        <div class="product-copy">
+          <span class="eyebrow" id="productKind">はじめてオリパ</span>
+          <h1 id="productName">商品名</h1>
+          <p id="productDescription"></p>
+          <div class="odds" id="productOdds"></div>
+          <div class="stock-row"><span>残り口数</span><strong id="productStock">—</strong><div class="stockbar"><i id="stockFill"></i></div></div>
+          <div class="price-row"><div><small>1回</small><strong id="productPrice">—</strong><span>pt</span></div><button id="buyButton" data-testid="buy-button">ポイントで購入</button></div>
+          <small class="dummy-note">DEMO · 実際の決済や発送は発生しません</small>
+        </div>
+      </section>
+    </div>
+
+    <div class="drawer-backdrop hidden" id="inventoryDrawer">
+      <aside class="inventory-drawer" role="dialog" aria-modal="true" aria-labelledby="inventoryTitle">
+        <div class="drawer-head"><div><span>COLLECTION</span><h2 id="inventoryTitle">マイカード</h2></div><button class="close" data-close="inventory" aria-label="閉じる">×</button></div>
+        <p class="drawer-lead">購入したパックと、出会ったカード。未開封パックは好きな場所で開けられます。</p>
+        <div class="inventory-grid" id="inventoryGrid"></div>
+        <div class="empty-state" id="emptyState"><span>◇</span><strong>まだカードはありません</strong><p>店内の棚を見て、最初の1パックを選びましょう。</p></div>
+        <section class="inventory-detail hidden" id="inventoryDetail" aria-label="カード詳細">
+          <button class="detail-close" id="detailClose" aria-label="カード詳細を閉じる">×</button>
+          <div class="detail-card" id="detailCard">✦</div>
+          <div class="detail-copy"><small id="detailRarity"></small><h3 id="detailName"></h3><p>カードはCARDOで安全に保管中です。</p><button id="shipCard" data-testid="ship-card">このカードを発送する</button><em>DEMO · 実際の発送は行われません</em></div>
+        </section>
+      </aside>
+    </div>
+
+    <div class="opening-layer hidden" id="openingLayer" aria-live="assertive">
+      <div class="opening-stage" id="openingStage">
+        <span class="opening-label">OPENING AT YOUR SPOT</span>
+        <div class="hand hand-left"><i></i></div>
+        <div class="hand hand-right"><i></i></div>
+        <div class="opening-pack" id="openingPack"><span>CARDO</span><b>MYSTERY<br>PACK</b><small>1 CARD</small></div>
+        <div class="tear-strip" id="tearStrip"><button class="tear-handle" id="tearHandle" aria-label="袋の左端をつまんで右へドラッグして開封"><i></i><span>つまんで右へ</span></button></div>
+        <div class="revealed-card" id="revealedCard"></div>
+      </div>
+      <button id="keepCard" class="keep-card hidden" data-testid="keep-card">コレクションに加える</button>
+    </div>
+
+    <div class="mobile-pad" aria-label="タッチ移動パッド">
+      <button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button>
+      <button data-key="e" class="action">見る</button>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
